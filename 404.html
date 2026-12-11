@@ -3,26 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Page not found — Your Name</title>
-  <link rel="stylesheet" href="/assets/style.css">
-  <script src="/assets/main.js" defer></script>
+  <title>404</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap">
+  <style>
+    :root { --bg: #fafaf9; --text: #18181b; --muted: #71717a; --accent: #e5532d; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #111113; --text: #ececee; --muted: #8e8e96; --accent: #ff7a52; }
+    }
+
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+      color: var(--muted);
+      font: 400 .95rem/1.8 "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      -webkit-font-smoothing: antialiased;
+      text-align: center;
+    }
+    p { margin: 0; }
+    a { color: var(--muted); text-decoration: none; transition: color .15s; }
+    a:hover { color: var(--text); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+    .err { color: var(--accent); }
+  </style>
 </head>
 <body>
-  <header class="site-header">
-    <a class="site-name" href="/">Your Name</a>
-    <nav class="site-nav">
-      <a href="/">Home</a>
-    </nav>
-    <button class="theme-toggle" type="button" aria-label="Toggle color theme">◐</button>
-  </header>
-
-  <main class="prose">
-    <h1>404</h1>
-    <p>That page doesn't exist. <a href="/">Go home →</a></p>
-  </main>
-
-  <footer class="site-footer">
-    <p>© <span data-year></span> Your Name. Built with plain HTML and CSS.</p>
-  </footer>
+  <div>
+    <p><span class="err">cat: no such file or directory</span></p>
+    <p><a href="/">~ $ cd ~</a></p>
+  </div>
 </body>
 </html>

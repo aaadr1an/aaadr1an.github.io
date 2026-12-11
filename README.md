@@ -5,17 +5,20 @@ Personal website, served by GitHub Pages at https://aaadr1an.github.io.
 ## Structure
 
 ```
-index.html        Home
-about.html        About / bio
-projects.html     Project cards
-blog.html         Post list (placeholder links)
-contact.html      Contact details
-404.html          Not-found page
-assets/style.css  All styles (CSS variables, light/dark)
-assets/main.js    Theme toggle + footer year
+index.html   terminal prompt; enter fetches resume.html and prints it below
+resume.html  the resume (self-contained: inline css, google fonts only)
+404.html     not-found page
 ```
 
-No build step and no dependencies. Edit the HTML directly.
+No build step and no dependencies. Each page is a single self-contained HTML file.
+
+`resume.html` is the only copy of the resume. `index.html` fetches it, copies its
+`<style>`, and inserts its `<main class="resume">`, so keep resume styles scoped
+under `.resume`. The fetch needs http, so preview with the server below rather than
+opening the file directly.
+
+Text on the resume is lowercased with CSS. Wrap anything that should keep its
+capitals in `<span class="keep">…</span>`.
 
 ## Local preview
 
@@ -27,12 +30,3 @@ python3 -m http.server 8000
 ## Publishing
 
 Pages builds from the `main` branch automatically. Push and the site updates within a minute or two.
-
-## TODO
-
-- Replace every `Your Name` / placeholder string
-- Fill in bio, experience, projects, and contact links
-- Add a favicon and social preview image
-- Decide whether to add a real blog (see the note below)
-
-Adding a blog: for a few posts, add more HTML pages. For frequent writing, consider Jekyll, Hugo, or Astro, which GitHub Pages can build for you.
