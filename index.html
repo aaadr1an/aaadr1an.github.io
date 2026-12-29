@@ -3,167 +3,281 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>adrian colón</title>
+  <title>Adrian Colón</title>
+  <meta name="description" content="Adrian Colón, Software Engineer">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- same font url as resume.html, so both fonts are cached before the resume appears -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap">
+
   <style>
-    :root { --bg: #fafaf9; --text: #18181b; --muted: #71717a; --faint: #d4d4d8; --accent: #e5532d; }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #111113; --text: #ececee; --muted: #8e8e96; --faint: #2c2c31; --accent: #ff7a52; }
+    /* colors */
+    :root {
+      color-scheme: dark;
+      --background: #111113;
+      --text:       #ececee;
+      --muted:      #8e8e96;
+      --lines:      #2c2c31;
+      --accent:     #ff7a52;
+      --link:       #8ad4ff;
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
+    /* font and sizes */
+    :root {
+      --font: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+      --sidebar-width: 16rem;
+      --gap: 5rem;
+      --page-width: 68rem;
+    }
+
+    /* page */
+    * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      min-height: 100vh;
-      background: var(--bg);
+      background: var(--background);
       color: var(--text);
-      font: 400 .95rem/1.6 "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font: 400 1rem/1.65 var(--font);
       -webkit-font-smoothing: antialiased;
     }
 
-    /* the terminal: top-left, scrolls as output appears */
-    .term { padding: clamp(1.5rem, 5vw, 3rem) clamp(16px, 5vw, 3rem); }
+    p, h1, h2, dl, dd { margin: 0; }
 
-    .line { margin: 0; }
-    .ps1 .dir { color: var(--accent); }
-    .ps1 .sigil { color: var(--muted); }
-
-    .cmd { color: inherit; text-decoration: none; }
-    .cmd:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
-
-    .cursor {
-      display: inline-block;
-      width: .55em; height: 1.1em;
-      margin-left: .1em;
-      vertical-align: -.2em;
-      background: var(--accent);
+    a {
+      color: var(--link);
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 0.22em;
+      transition: text-decoration-color 0.15s;
     }
-    @media (prefers-reduced-motion: no-preference) {
-      .cursor { animation: blink 1.1s steps(1) infinite; }
-      @keyframes blink { 50% { opacity: 0; } }
-    }
+    a:hover { text-decoration-color: currentColor; }
 
-    .hint { color: var(--faint); margin-left: 2ch; white-space: nowrap; }
-    .hint .touch { display: none; }
-    @media (hover: none) and (pointer: coarse) {
-      .hint .key { display: none; }
-      .hint .touch { display: inline; }
+    ::selection { background: var(--link); color: var(--background); }
+
+    .page {
+      display: grid;
+      grid-template-columns: var(--sidebar-width) 1fr;
+      gap: var(--gap);
+      max-width: var(--page-width);
+      margin: 0 auto;
+      padding: 5rem 2rem;
     }
 
-    /* after enter: freeze the first line, drop the hint */
-    .term.ran > .line .cursor,
-    .term.ran > .line .hint { display: none; }
+    /* sidebar */
+    .sidebar {
+      position: sticky;
+      top: 5rem;
+      align-self: start;
+    }
 
-    /* the resume, once inserted, sits in the terminal flow instead of centered */
-    .term .resume { margin: 2rem 0 2.5rem; padding: 0; }
+    .name {
+      font-size: 2rem;
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+    }
 
-    .err { color: var(--accent); }
-    .err a { color: inherit; }
+    .contact { font-size: 0.9rem; }
 
+    .contact dt {
+      margin-top: 0.7rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    /* content */
+    .section + .section { margin-top: 3rem; }
+
+    .section-title {
+      margin-bottom: 1rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    /* tooltip */
+    .tip {
+      position: relative;
+      color: var(--link);
+      cursor: default;
+      text-decoration: underline dotted var(--lines);
+      text-underline-offset: 0.22em;
+    }
+    .tip:focus { outline: none; }
+    .tip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+    .tip-text {
+      position: absolute;
+      left: 0;
+      bottom: calc(100% + 0.4rem);
+      width: max-content;
+      max-width: 14rem;
+      padding: 0.4rem 0.6rem;
+      border-radius: 6px;
+      background: var(--text);
+      color: var(--background);
+      font-size: 0.8rem;
+      line-height: 1.4;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s;
+    }
+    .tip:hover .tip-text,
+    .tip:focus .tip-text { opacity: 1; }
+
+    /* footer */
+    .footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.25rem 1rem;
+      margin-top: 3.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--lines);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* jobs */
+    .job + .job {
+      margin-top: 1.75rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--lines);
+    }
+
+    .job-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .job-title   { font-weight: 600; }
+    .job-company { color: var(--muted); }
+    .job-dates   { font-size: 0.85rem; color: var(--muted); white-space: nowrap; }
+
+    /* phones */
+    @media (max-width: 700px) {
+      .page {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        padding: 3rem 1.25rem;
+      }
+      .sidebar { position: static; }
+    }
+
+    /* print */
     @media print {
-      .term { padding: 0; }
-      .term .resume { margin: 0; }
-      .line { display: none; }
+      :root { --background: #fff; --text: #000; --muted: #555; --lines: #ccc; --accent: #000; --link: #000; }
+      body { font-size: 10pt; }
+      .page { padding: 0; gap: 2rem; grid-template-columns: 12rem 1fr; }
+      .sidebar { position: static; }
+      .job { break-inside: avoid; }
+      .footer { display: none; }
     }
   </style>
 </head>
+
 <body>
-  <div class="term">
-    <!-- without javascript this is just a link to resume.html -->
-    <p class="line">
-      <span class="ps1"><span class="dir">~</span> <span class="sigil">$</span></span>
-      <a class="cmd" href="resume.html">cat resume</a><span class="cursor" aria-hidden="true"></span><span class="hint" aria-hidden="true"><span class="key">press enter ↵</span><span class="touch">tap to run</span></span>
-    </p>
-    <div id="out"></div>
+  <div class="page">
+
+    <!-- sidebar -->
+    <aside class="sidebar">
+      <h1 class="name">Adrian Colón</h1>
+
+      <dl class="contact">
+        <dt>Email</dt>
+        <dd>ajcolon77 at gmail dot com</dd>
+
+        <dt>LinkedIn</dt>
+        <dd><a href="https://www.linkedin.com/in/adrianjcolon">linkedin.com/in/adrianjcolon</a></dd>
+
+        <dt>GitHub</dt>
+        <dd><a href="https://github.com/aaadr1an">github.com/aaadr1an</a></dd>
+      </dl>
+    </aside>
+
+    <!-- content -->
+    <main class="content">
+
+      <!-- about -->
+      <section class="section">
+        <h2 class="section-title">About</h2>
+        <p>I'm a software engineer living in Seattle, WA.<br>
+        I'm passionate about understanding how systems work at a high level.<br>
+        I like building things, being useful, and learning 🤓.<br>
+        I'm also a big fan of
+        <span class="tip" tabindex="0" aria-describedby="tip-pokemon">Pokémon<span class="tip-text" id="tip-pokemon" role="tooltip">Casual shiny hunter and a Lapras TCG collector</span></span>.</p>
+      </section>
+
+      <!-- experience -->
+      <section class="section">
+        <h2 class="section-title">Experience</h2>
+
+        <div class="job">
+          <div class="job-header">
+            <div>
+              <div class="job-title">Senior Software Engineer</div>
+              <div class="job-company">Docusign</div>
+            </div>
+            <div class="job-dates">2022 – now</div>
+          </div>
+          <p>I'm a Senior Engineer on the internal tooling and developer infrastructure team. I've worn a lot of different hats while on this team: platform work, devops work, systems work, data science work, application dev work.<br>
+          I built and designed the compute infrastructure that runs the CI/CD workloads at the company. I've written and architected multiple microservices for different functions: a high-level deployment orchestrator (in Go), a webhook ingestion service (in C#). Have also migrated systems between clouds with near-zero downtime. I'm _especially_ proud of having mentored and worked with brilliant engineers and great people.</p>
+        </div>
+
+        <div class="job">
+          <div class="job-header">
+            <div>
+              <div class="job-title">Infrastructure Consultant</div>
+              <div class="job-company">Dassault Systèmes</div>
+            </div>
+            <div class="job-dates">2018 – 2022</div>
+          </div>
+          <p>Worked with a large aerospace customer to automate the deployment and configuration management of our company's software. Wrote <i>a lot</i> of Ansible, ran things on Jenkins, and deployed to AWS. Was also involved in a modernization effort to rearchitect how the software runs; shifting away from running services in a distributed VM architecture, to containerizing each service and running them on k8s.</p>
+        </div>
+
+        <div class="job">
+          <div class="job-header">
+            <div>
+              <div class="job-title">Assistant Systems Administrator</div>
+              <div class="job-company">LSU College of Engineering</div>
+            </div>
+            <div class="job-dates">2016 – 2018</div>
+          </div>
+          <p>Was a sysadmin for the College of Engineering at LSU. Kept IT systems and computing infrastructure running for students and faculty. This is where I learned the most about Linux fundamentals and the network stack.</p>
+        </div>
+
+        <div class="job">
+          <div class="job-header">
+            <div>
+              <div class="job-title">Software Engineer Intern</div>
+              <div class="job-company">Bentley Systems</div>
+            </div>
+            <div class="job-dates">Summer 2016</div>
+          </div>
+          <p>Built a C++ desktop app that parses bytes from proprietary binary files, using SQLite for storage.</p>
+        </div>
+      </section>
+
+      <!-- education -->
+      <section class="section">
+        <h2 class="section-title">Education</h2>
+        <p>B.S. in Computer Science from Louisiana State University.</p>
+      </section>
+
+      <!-- footer -->
+      <footer class="footer">
+        <p>© 2026 Adrian Colón</p>
+        <p>Last updated Dec 2026</p>
+      </footer>
+    </main>
+
   </div>
-
-  <template id="tpl-prompt">
-    <p class="line"><span class="ps1"><span class="dir">~</span> <span class="sigil">$</span></span> <span class="cursor" aria-hidden="true"></span></p>
-  </template>
-  <template id="tpl-error">
-    <p class="line err">cat: resume: could not read file. <a href="resume.html">open it directly</a></p>
-  </template>
-
-  <script>
-    (function () {
-      var term = document.querySelector('.term');
-      var out = document.getElementById('out');
-      var homeTitle = document.title;
-      var ran = false;
-
-      // start downloading the resume right away, so enter feels instant
-      var resume = fetch('resume.html')
-        .then(function (r) {
-          if (!r.ok) throw new Error('http ' + r.status);
-          return r.text();
-        })
-        .then(function (html) {
-          return new DOMParser().parseFromString(html, 'text/html');
-        });
-      resume.catch(function () {}); // handled in run()
-
-      function fromTemplate(id) {
-        return document.getElementById(id).content.cloneNode(true);
-      }
-
-      function run(push) {
-        if (ran) return;
-        ran = true;
-        term.classList.add('ran');
-
-        resume.then(function (doc) {
-          // bring the resume's styles over once
-          if (!document.getElementById('resume-css')) {
-            var style = document.createElement('style');
-            style.id = 'resume-css';
-            style.textContent = doc.querySelector('style').textContent;
-            document.head.appendChild(style);
-          }
-
-          var main = document.importNode(doc.querySelector('.resume'), true);
-          var ownPrompt = main.querySelector('.prompt'); // we already typed the command
-          if (ownPrompt) ownPrompt.remove();
-          main.setAttribute('tabindex', '-1');
-
-          out.replaceChildren(main, fromTemplate('tpl-prompt'));
-          document.title = doc.title;
-          if (push) history.pushState({ cat: true }, '', 'resume.html');
-          main.focus({ preventScroll: true }); // screen readers start reading here
-        }).catch(function () {
-          out.replaceChildren(fromTemplate('tpl-error'));
-        });
-      }
-
-      function reset() {
-        ran = false;
-        term.classList.remove('ran');
-        out.replaceChildren();
-        document.title = homeTitle;
-      }
-
-      document.addEventListener('keydown', function (e) {
-        if (ran || e.key !== 'Enter' || e.repeat || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
-        e.preventDefault();
-        run(true);
-      });
-
-      // click or tap anywhere runs it; cmd/ctrl/middle-click on the link still opens a new tab
-      document.addEventListener('click', function (e) {
-        if (ran || e.button !== 0 || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
-        e.preventDefault();
-        run(true);
-      });
-
-      // back button returns to the bare prompt; forward re-runs it
-      window.addEventListener('popstate', function (e) {
-        if (e.state && e.state.cat) run(false);
-        else reset();
-      });
-    })();
-  </script>
 </body>
 </html>
